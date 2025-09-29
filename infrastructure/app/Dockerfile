@@ -8,4 +8,4 @@ RUN curl -sS https://getcomposer.org/installer | php \
     && mv composer.phar /usr/local/bin/composer \
     && chmod +x /usr/local/bin/composer
 
-ENTRYPOINT ["tail", "-f", "/dev/null"]
+ENTRYPOINT ["php", "-S", "0.0.0.0:80", "-t", "/var/www/html/public"]

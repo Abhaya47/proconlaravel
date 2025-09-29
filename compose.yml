@@ -11,7 +11,7 @@ services:
     ports:
       - 8123:80
     volumes:
-      - ./proconcode:/doc:rw
+      - ./:/var/www/html/:rw
     networks:
       procon:
         aliases:

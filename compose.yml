@@ -4,28 +4,15 @@ networks:
   procon:
     external: false
 services:
-  php8.4:
+  app:
     build: 
-      context: ./bin/php8
-    container_name: php8
+      context: ./infrastructure/app
+    container_name: app
     ports:
-      - 80:8000
+      - 8123:80
     volumes:
       - ./proconcode:/doc:rw
     networks:
       procon:
         aliases:
           - done
-  
-  # database:
-  #   build: 
-  #     context: ./bin/mysql
-  #   container_name: database
-  #   ports:
-  #     - 3306:33060
-  #   volumes:
-  #     - ./proconcode:/doc:rw
-  #   networks:
-  #     procon:
-  #       aliases:
-  #         - database

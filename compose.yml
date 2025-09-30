@@ -15,4 +15,18 @@ services:
     networks:
       procon:
         aliases:
-          - done
+          - app
+
+  database:
+    image: mysql:8.0.43-debian
+    restart: always
+    ports:
+      - 44060:3306
+    volumes:
+      - ./infrastructure/database/data/:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: example
+    networks:
+      procon:
+        aliases:
+          - database

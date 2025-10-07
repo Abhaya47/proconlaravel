@@ -1,8 +1,8 @@
 FROM php:8.4.13-fpm-alpine3.22
 
 
-ARG HOST_UID=1234
-ARG HOST_GID=1234
+ARG HOST_UID=1000
+ARG HOST_GID=1000
 
 ENV APP_PATH=/var/www/html \
     WEB_USER=docker

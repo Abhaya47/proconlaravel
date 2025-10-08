@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CreateRequest;
+use App\Http\Requests\LoginRequest;
 use App\Models\User;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -10,13 +13,10 @@ use Illuminate\Support\Facades\Hash;
 class UserController extends Controller
 {
     //
-    public function create(Request $req): Response
+    public function create(CreateRequest $req): Response
     {
-        $fields = $req->validate([
-            'name' => 'required',
-            "email" => "required|email",
-            "password" => "required",
-        ]);
+        //validation
+        $fields = $req->validated();
         /**
          * @var User $user
          */
@@ -26,7 +26,8 @@ class UserController extends Controller
                 'email' => $fields['email'],
                 'password' => Hash::make($fields['password'])
             ]);
-        } catch (\Exception $exception) {
+        }
+        catch (UniqueConstraintViolationException $exception) {
             return response(["message" => "User already exists!"], 409);
         }
 
@@ -38,12 +39,9 @@ class UserController extends Controller
         return response($response, 201);
     }
 
-    public function login(Request $req): Response
+    public function login(LoginRequest $req): Response
     {
-        $fields = $req->validate([
-            'email' => 'required|email',
-            'password' => 'required'
-        ]);
+        $fields=$req->validated();
         $user = User::where("email", $fields["email"])->first();
         if ($user == null) {
             return response(json_encode([

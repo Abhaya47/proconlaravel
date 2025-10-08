@@ -12,10 +12,13 @@ return new class extends Migration
     public function up(): void
     {
         //
+//        Schema::dropIfExists('wholeList');
         Schema::create('wholeList', function (Blueprint $table) {
-            $table->bigIncrements('id');
+            $table->id();
             $table->string('name');
-            $table->string('description');
+            $table->string('description')->nullable();
+            $table->unsignedBigInteger('uid');
+            $table->foreign('uid')->references('id')->on('users');
             $table->timestamps();
         });
     }
@@ -26,5 +29,6 @@ return new class extends Migration
     public function down(): void
     {
         //
+        Schema::dropIfExists('wholeList');
     }
 };

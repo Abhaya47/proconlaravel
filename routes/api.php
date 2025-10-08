@@ -17,5 +17,8 @@ Route::post('/register', [UserController::class, 'create']);
  *
  */
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/create', [WholeListController::class, 'create']);
+    Route::get('/list', [WholeListController::class, 'show']);
+    Route::post('/list', [WholeListController::class, 'create']);
+    Route::patch('/list', [WholeListController::class, 'update']);
+    Route::delete('/list', [WholeListController::class, 'destroy']);
 });

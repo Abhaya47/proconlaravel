@@ -14,7 +14,7 @@ class Points extends Model
         'description',
         'wholeListId',
         'importance',
-        'tag',
+        'tag', //boolean value 0 is cons 1 is [rps
     ];
 
     function owner()
@@ -26,6 +26,6 @@ class Points extends Model
         'description' => 'string',
         'wholeListId' => 'integer',
         'importance' => 'integer',
-        'tag' => 'string',
+        'tag' => 'boolean',
     ];
 }

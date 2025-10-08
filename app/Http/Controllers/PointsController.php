@@ -6,28 +6,22 @@ use Illuminate\Http\Request;
 
 class PointsController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
+
 
     /**
      * Show the form for creating a new resource.
      */
-    public function create()
+    public function create(Request $request)
     {
         //
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
+        $validatedData = $request->validate([
+            'description' => 'required|string',
+            'wholeListId' => 'required|integer',
+            'importance' => 'nullable|integer',
+            'tag' => 'required',
+        ]);
+        Points::create($validatedData);
+        return response('created', 201);
     }
 
     /**
@@ -36,29 +30,36 @@ class PointsController extends Controller
     public function show(Points $points)
     {
         //
+
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Points $points)
-    {
-        //
-    }
+
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Points $points)
+    public function update(Request $request)
     {
         //
+        $data = $request->validate([
+            'id' => 'required'|'integer',
+            'description' => 'required',
+            'wholeListId' => 'required',
+            'importance' => 'nullable',
+        ]);
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Points $points)
+    public function destroy(Request $request)
     {
         //
+        $data=$request->validate([
+            'id'=>'required|integer',
+        ]);
+        $data=Points::destroy($data['id']);
+        return response($data, 200);
+
     }
 }

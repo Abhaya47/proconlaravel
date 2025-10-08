@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PointsController;
 use App\Http\Controllers\WholeListController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -21,4 +22,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/list', [WholeListController::class, 'create']);
     Route::patch('/list', [WholeListController::class, 'update']);
     Route::delete('/list', [WholeListController::class, 'destroy']);
+
+    Route::get('/point', [PointsController::class, 'create']);
+    Route::post('/point', [PointsController::class, 'create']);
+    Route::patch('/point', [PointsController::class, 'update']);
+    Route::delete('/point', [PointsController::class, 'destroy']);
+
 });

@@ -15,10 +15,10 @@ return new class extends Migration
         Schema::create('points', function (Blueprint $table) {
             $table->id();
             $table->string('description');
-            $table->integer('importance')->default(0);
+            $table->integer('importance')->default(0)->nullable();
             $table->boolean('tag');
             $table->unsignedBigInteger('wholeListId');
-            $table->foreign('wholeListId')->references('id')->on('wholeList');
+            $table->foreign('wholeListId')->references('id')->on('wholeList')->onDelete('cascade');
             $table->timestamps();
         });
     }

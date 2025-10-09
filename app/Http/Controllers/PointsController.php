@@ -27,10 +27,14 @@ class PointsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Points $points)
+    public function show(Request $request)
     {
         //
-
+        $data=$request->validate([
+            'wholeListId' => 'required|integer',
+        ]);
+        $response=Points::where( 'wholeListId', $data['wholeListId'] )->get();
+        return response($response, 200);
     }
 
 
@@ -42,11 +46,19 @@ class PointsController extends Controller
     {
         //
         $data = $request->validate([
-            'id' => 'required'|'integer',
-            'description' => 'required',
-            'wholeListId' => 'required',
-            'importance' => 'nullable',
-        ]);
+            'id' => 'required|integer',
+            'description' => 'required|string',
+            'wholeListId' => 'required|integer',
+            'importance' => 'nullable|integer',
+            'tag' => 'required|integer',
+            ]);
+        $entry=Points::find($data['id']);
+        $entry->description = $data['description'];
+        $entry->wholeListId = $data['wholeListId'];
+        $entry->importance = $data['importance'];
+        $entry->tag = $data['tag'];
+        $entry->save();
+        return response('updated', 200);
     }
 
     /**
@@ -59,7 +71,7 @@ class PointsController extends Controller
             'id'=>'required|integer',
         ]);
         $data=Points::destroy($data['id']);
-        return response($data, 200);
+        return response("id `$data` deleted", 200);
 
     }
 }

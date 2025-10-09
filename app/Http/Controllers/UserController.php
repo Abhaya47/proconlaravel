@@ -57,4 +57,9 @@ class UserController extends Controller
         $response = [$token];
         return response($response, 201);
     }
+
+    public function logout(): Response{
+        auth()->user()->currentAccessToken()->delete();
+        return response("logged out", 200);
+    }
 }

@@ -18,14 +18,16 @@ Route::post('/register', [UserController::class, 'create']);
  *
  */
 Route::middleware('auth:sanctum')->group(function () {
+    //user routes
+    Route::post('/logout', [UserController::class, 'logout']);
+    //wholeList routes
     Route::get('/list', [WholeListController::class, 'show']);
     Route::post('/list', [WholeListController::class, 'create']);
     Route::patch('/list', [WholeListController::class, 'update']);
     Route::delete('/list', [WholeListController::class, 'destroy']);
-
-    Route::get('/point', [PointsController::class, 'create']);
+    //Points routes
+    Route::get('/point', [PointsController::class, 'show']);
     Route::post('/point', [PointsController::class, 'create']);
     Route::patch('/point', [PointsController::class, 'update']);
     Route::delete('/point', [PointsController::class, 'destroy']);
-
 });

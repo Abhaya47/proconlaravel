@@ -54,5 +54,8 @@ class User extends Authenticatable
             fn(string $value): string => strtolower($value),
         );
     }
-
+    public function wholeList()
+    {
+        return $this->hasMany(WholeList::class , 'uid', 'id');
+    }
 }

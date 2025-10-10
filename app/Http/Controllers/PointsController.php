@@ -4,6 +4,15 @@ namespace App\Http\Controllers;
 use App\Models\Points;
 use Illuminate\Http\Request;
 
+/**
+ * Handles operations related to points.
+ *
+ * Methods:
+ * - show()    → Display points.
+ * - create()  → Add a new point.
+ * - update()  → Modify an existing point.
+ * - destroy() → Delete a point.
+ */
 class PointsController extends Controller
 {
 

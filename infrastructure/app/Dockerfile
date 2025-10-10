@@ -20,6 +20,8 @@ RUN curl -sS https://getcomposer.org/installer | php \
 RUN docker-php-ext-install mysqli pdo pdo_mysql && \
     docker-php-ext-enable mysqli pdo pdo_mysql
 
+RUN composer require pestphp/pest --dev --with-all-dependencies
+
 #create docker user because using root is ☠️
 RUN addgroup --gid $HOST_GID docker && \
     adduser \

@@ -11,23 +11,28 @@ use App\Http\Controllers\UserController;
 //})->middleware('auth:sanctum');
 
 
-Route::post('/login', [UserController::class, 'login']);
-Route::post('/register', [UserController::class, 'create']);
+Route::post('/login', [UserController::class, 'login'])->name('login');
+Route::post('/register', [UserController::class, 'create'])->name('register');
 
 /**
  *
  */
 Route::middleware('auth:sanctum')->group(function () {
     //user routes
-    Route::post('/logout', [UserController::class, 'logout']);
+    Route::post('/logout', [UserController::class, 'logout'])->name('logout');
     //wholeList routes
     Route::get('/list', [WholeListController::class, 'show']);
     Route::post('/list', [WholeListController::class, 'create']);
     Route::patch('/list', [WholeListController::class, 'update']);
     Route::delete('/list', [WholeListController::class, 'destroy']);
     //Points routes
-    Route::get('/point', [PointsController::class, 'show']);
-    Route::post('/point', [PointsController::class, 'create']);
-    Route::patch('/point', [PointsController::class, 'update']);
-    Route::delete('/point', [PointsController::class, 'destroy']);
+    Route::controller(PointsController::class)
+        ->middleware('throttle:api')
+        ->group(function () {
+        Route::get('/point',  'show')->name('pointShow');
+        Route::post('/point',  'create');
+        Route::patch('/point', 'update');
+        Route::delete('/point',  'destroy');
+    });
+
 });

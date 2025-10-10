@@ -10,9 +10,11 @@ use App\Http\Controllers\UserController;
 //    return $request->user();
 //})->middleware('auth:sanctum');
 
-
-Route::post('/login', [UserController::class, 'login'])->name('login');
 Route::post('/register', [UserController::class, 'create'])->name('register');
+Route::middleware('throttle:Unauthorized')->group(function () {
+    Route::post('/login', [UserController::class, 'login'])->name('login');
+
+});
 
 /**
  *

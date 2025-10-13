@@ -13,6 +13,9 @@ class WholeList extends Model
     public $table = "wholeList";
 
     public $timestamps = false;
+    protected $primaryKey = 'id';
+    protected $foreignKey = 'uid';
+
     protected $fillable = [
         'name',
         'description',
@@ -20,7 +23,7 @@ class WholeList extends Model
         'created'
     ];
 
-    function owner()
+    public function owner()
     {
         return $this->belongsTo(User::class, 'uid', 'id');
     }
@@ -42,5 +45,13 @@ class WholeList extends Model
     public function points()
     {
         return $this->hasMany(Points::class , 'wholeListId', 'id');
+    }
+
+    public function comments(){
+        return $this->hasMany(Comment::class , 'wholeListId', 'id');
+    }
+
+    public function users(){
+        return $this->belongsTo(User::class, 'uid', 'id');
     }
 }

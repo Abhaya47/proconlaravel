@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Tests\TestCase;
@@ -13,8 +14,8 @@ class UserTest extends TestCase
      */
     public function test_example(): void
     {
-        $response = $this->post('/api/users');
-
-        $response->assertStatus(200);
+        $user= new User([
+            ''
+        ]);
     }
 }

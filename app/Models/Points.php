@@ -12,6 +12,8 @@ class Points extends Model
     public $table = 'points';
     public $timestamps = false;
 
+    protected $primaryKey = 'id';
+    protected $foreignKey = 'wholeListId';
     protected $fillable = [
         'description',
         'wholeListId',
@@ -19,7 +21,7 @@ class Points extends Model
         'tag', //boolean value 0 is cons 1 is [rps
     ];
 
-    function owner()
+    public function owner()
     {
         return $this->belongsTo('App\Models\WholeList', 'wholeListId', 'id');
     }
@@ -30,4 +32,8 @@ class Points extends Model
         'importance' => 'integer',
         'tag' => 'boolean',
     ];
+
+    public function wholeList(){
+        return $this->belongsTo('App\Models\WholeList', 'wholeListId', 'id');
+    }
 }

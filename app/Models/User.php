@@ -58,4 +58,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(WholeList::class , 'uid', 'id');
     }
+
+    public function comments()
+    {
+        return $this->hasMany(Comment::class , 'uid', 'id');
+    }
 }

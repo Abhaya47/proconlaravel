@@ -2,8 +2,16 @@
 
 namespace App\Providers;
 
+use App\Models\Comment;
+use App\Models\Points;
+use App\Models\User;
+use App\Models\WholeList;
+use App\Policies\CommentPolicy;
+use App\Policies\PointsPolicy;
+use App\Policies\WholeListPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -23,6 +31,14 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
+        Gate::define('delete-post', function ($user, $ownerId) {
+            return $user->id === $ownerId;
+        });
+        Gate::policy(WholeList::class, WholeListPolicy::class);
+        Gate::policy(Points::class, PointsPolicy::class);
+        Gate::policy(Comment::class, CommentPolicy::class);
+
+
         RateLimiter::for('api', function(Request $request) {
             return Limit::perMinute(10)->by($request->user()?->id ?: $request->ip())->response(function(){
                 return response("Aee Man Chill", 429);

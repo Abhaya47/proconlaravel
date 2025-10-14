@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\CommentController;
 use App\Http\Controllers\PointsController;
 use App\Http\Controllers\WholeListController;
+use App\Models\Comment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
@@ -36,5 +38,13 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::patch('/point', 'update');
         Route::delete('/point',  'destroy');
     });
+    //Comment routes
+    Route::controller(CommentController::class)->group(function () {
+        Route::get('/comment',  'show');
+        Route::post('/comment', 'store');
+        Route::patch('/comment', 'update');
+        Route::delete('/comment', 'destroy');
+    });
+
 
 });

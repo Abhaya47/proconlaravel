@@ -6,13 +6,14 @@ use App\Models\WholeList;
 use Illuminate\Http\Response;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class WholeListController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function list()
     {
         //
     }
@@ -50,7 +51,7 @@ class WholeListController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, WholeList $wholeList) : Response
+    public function update(Request $request) : Response
     {
         //
         $data = $request->validate([
@@ -59,6 +60,7 @@ class WholeListController extends Controller
             'description' => 'nullable|string',
         ]);
         $entry = WholeList::find($data['id']);
+        Gate::authorize('update', $entry);
         $entry->name =$data['name'];
         $entry->description=$data['description'];
         $entry->save();
@@ -74,7 +76,9 @@ class WholeListController extends Controller
         $data = $request->validate([
             "id" => "required|integer",
         ]);
+
         $entry = WholeList::find($data["id"]);
+        Gate::authorize('update', $entry);
         $entry->delete();
         return response("deleted", 200);
     }

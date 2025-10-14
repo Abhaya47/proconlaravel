@@ -2,7 +2,12 @@
 
 namespace App\Http\Controllers;
 use App\Models\Points;
+use App\Models\User;
+use App\Models\WholeList;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 
 /**
  * Handles operations related to points.
@@ -29,8 +34,8 @@ class PointsController extends Controller
             'importance' => 'nullable|integer',
             'tag' => 'required',
         ]);
-        Points::create($validatedData);
-        return response('created', 201);
+        $response=Points::create($validatedData);
+        return response($response, 201);
     }
 
     /**
@@ -42,6 +47,7 @@ class PointsController extends Controller
         $data=$request->validate([
             'wholeListId' => 'required|integer',
         ]);
+
         $response=Points::where( 'wholeListId', $data['wholeListId'] )->get();
         return response($response, 200);
     }
@@ -62,6 +68,7 @@ class PointsController extends Controller
             'tag' => 'required|integer',
             ]);
         $entry=Points::find($data['id']);
+        Gate::authorize('update', $entry);
         $entry->description = $data['description'];
         $entry->wholeListId = $data['wholeListId'];
         $entry->importance = $data['importance'];
@@ -79,8 +86,12 @@ class PointsController extends Controller
         $data=$request->validate([
             'id'=>'required|integer',
         ]);
-        $data=Points::destroy($data['id']);
-        return response("id `$data` deleted", 200);
+        $list=DB::table('points')->join('wholeList', 'wholeList.id', '=', 'points.wholeListId')->where('points.id',$data['id'])->first();
+        if(Gate::denies('delete-post', $list->uid)){
+            return response("pooo", 403);
+        }
+        Points::destroy($data['id']);
+        return response($data, 200);
 
     }
 }

@@ -2,9 +2,13 @@
 
 namespace App\Models;
 
+use App\Policies\PointsPolicy;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+#[UsePolicy(PointsPolicy::class)]
 class Points extends Model
 {
     use HasFactory;
@@ -23,7 +27,7 @@ class Points extends Model
 
     public function owner()
     {
-        return $this->belongsTo('App\Models\WholeList', 'wholeListId', 'id');
+        return $this->belongsTo('WholeList::class', 'wholeListId', 'id');
     }
 
     protected $casts = [
@@ -33,7 +37,8 @@ class Points extends Model
         'tag' => 'boolean',
     ];
 
-    public function wholeList(){
-        return $this->belongsTo('App\Models\WholeList', 'wholeListId', 'id');
+    public function wholeList(): BelongsTo
+    {
+        return $this->belongsTo(WholeList::class, 'wholeListId', 'id');
     }
 }

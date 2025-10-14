@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Response;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
@@ -59,7 +60,8 @@ class UserController extends Controller
     }
 
     public function logout(): Response{
-        auth()->user()->currentAccessToken()->delete();
+        Auth::user()->currentAccessToken()->delete();
+        Auth::logout();
         return response("logged out", 200);
     }
 }

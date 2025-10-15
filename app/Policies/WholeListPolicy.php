@@ -21,7 +21,7 @@ class WholeListPolicy
      */
     public function view(User $user, WholeList $wholeList): bool
     {
-
+        return false;
     }
 
     /**

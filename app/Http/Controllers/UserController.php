@@ -4,56 +4,49 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\CreateRequest;
 use App\Http\Requests\LoginRequest;
-use App\Models\User;
+use App\Services\UserService;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Response;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
+
 
 class UserController extends Controller
 {
     //
-    public function create(CreateRequest $req): Response
+    public function __construct(readonly UserService $userService){}
+
+    public function create(CreateRequest $request): Response
     {
-        //validation
-        $fields = $req->validated();
-        /**
-         * @var User $user
-         */
+        $fields = $request->validated();
         try {
-            $user = User::create([
-                'name' => $fields['name'],
-                'email' => $fields['email'],
-                'password' => Hash::make($fields['password'])
-            ]);
+            $user = ($this->userService->setUser($fields['name'], $fields['email'], $fields['password']));
         }
         catch (UniqueConstraintViolationException $exception) {
             return response(["message" => "User already exists!"], 409);
         }
-
-        $token = $user->createToken('usertoken')->plainTextToken;
+        $token = $user->createToken('my-app-token')->plainTextToken;
         $response = [
-            'user' => $user,
-            'token' => $token
+            'user'=>$user,
+            'token'=>$token
         ];
-        return response($response, 201);
+        return response($response,201);
     }
 
     public function login(LoginRequest $req): Response
     {
         $fields=$req->validated();
-        $user = User::where("email", $fields["email"])->first();
-        if ($user == null) {
+        $user=$this->userService->getUser($fields['email']);
+        if($user==null){
             return response(json_encode([
                 "message" => "Invalid email or password"
             ]), 401);
         }
-        if ( ! Hash::check($fields["password"], $user->password) ){
+
+        if (!$this->userService->checkPassword($user,$fields["password"])){
             return response(json_encode([
                 "message" => "Invalid email or password"
             ]), 401);
-    }
+        }
         $token = $user->createToken('my-app-token')->plainTextToken;
         $response = [$token];
         return response($response, 201);

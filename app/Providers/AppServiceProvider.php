@@ -9,7 +9,9 @@ use App\Models\WholeList;
 use App\Policies\CommentPolicy;
 use App\Policies\PointsPolicy;
 use App\Policies\WholeListPolicy;
+use App\Services\UserService;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
@@ -23,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         //
+
     }
 
     /**
@@ -31,11 +34,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
+        Gate::policy(WholeList::class, WholeListPolicy::class);
+
+        Gate::policy(Points::class, PointsPolicy::class);
         Gate::define('delete-post', function ($user, $ownerId) {
             return $user->id === $ownerId;
         });
-        Gate::policy(WholeList::class, WholeListPolicy::class);
-        Gate::policy(Points::class, PointsPolicy::class);
+
         Gate::policy(Comment::class, CommentPolicy::class);
 
 
